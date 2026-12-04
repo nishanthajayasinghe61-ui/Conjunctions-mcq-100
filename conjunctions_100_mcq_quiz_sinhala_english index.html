@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conjunctions 100 MCQ Quiz — සිංහල හා ඉංග්‍රීසි</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Sinhala', 'system-ui', 'sans-serif'],
+            sinhala: ['Noto Sans Sinhala', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', system-ui, sans-serif;
+    }
+    .option-card {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .option-card:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation & Status Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          C100
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+            Conjunctions — 100 MCQ Quiz
+          </h1>
+          <p class="text-xs text-slate-500">
+            සම්බන්ධක පද පුහුණු පරීක්ෂණය (Part 1–4)
+          </p>
+        </div>
+      </div>
+
+      <!-- Live Stats & Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Score Pill -->
+        <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5" title="Score / ලකුණු">
+          <span>ලකුණු:</span>
+          <span id="header-score" class="font-bold">0</span>
+          <span class="text-emerald-600/80">/ <span id="header-total">100</span></span>
+        </div>
+
+        <!-- Timer Pill + Toggle -->
+        <div class="flex items-center bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm font-medium text-slate-700 gap-2">
+          <span id="timer-display" class="font-mono font-semibold tabular-nums">00:00</span>
+          <button
+            id="toggle-timer-btn"
+            type="button"
+            class="text-xs px-2 py-0.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 font-medium transition cursor-pointer"
+            title="Start/Pause Timer"
+          >
+            Pause
+          </button>
+        </div>
+
+        <!-- Finish / Summary Button -->
+        <button
+          id="show-summary-btn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer"
+        >
+          ප්‍රතිඵල / Results
+        </button>
+      </div>
+    </div>
+
+    <!-- Overall Progress Bar -->
+    <div class="w-full bg-slate-100 h-1.5">
+      <div id="progress-bar" class="bg-indigo-600 h-1.5 transition-all duration-300" style="width: 0%;"></div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- Filter & Mode Bar -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 mb-6 shadow-xs">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Part Filter Pills -->
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+            කොටස තෝරන්න (Filter by Part)
+          </div>
+          <div id="part-filters" class="flex flex-wrap gap-2">
+            <button data-part="ALL" class="part-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-xs">
+              All 100 (සියල්ල)
+            </button>
+            <button data-part="1" class="part-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Part 1: Basic (1–25)
+            </button>
+            <button data-part="2" class="part-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Part 2: Intermediate (26–50)
+            </button>
+            <button data-part="3" class="part-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Part 3: Advanced (51–75)
+            </button>
+            <button data-part="4" class="part-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Part 4: Mixed (76–100)
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Selector & Reset -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+              පුහුණු ක්‍රමය (Mode)
+            </div>
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <button id="mode-instant" type="button" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-2xs transition cursor-pointer">
+                Instant Feedback
+              </button>
+              <button id="mode-exam" type="button" class="px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                Exam Mode
+              </button>
+            </div>
+          </div>
+
+          <div class="self-end">
+            <button
+              id="reset-quiz-btn"
+              type="button"
+              class="px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-semibold transition cursor-pointer"
+            >
+              Reset (යළි අරඹන්න)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Notification Banner (replaces alert/confirm) -->
+      <div id="status-banner" class="hidden mt-3 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium border"></div>
+    </section>
+
+    <!-- Quiz View -->
+    <div id="quiz-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left/Main Question Card (8 cols) -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs">
+          <!-- Meta Row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2">
+              <span id="q-badge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+                Question 1 of 100
+              </span>
+              <span id="q-part-label" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">
+                Part 1 — Basic Conjunctions
+              </span>
+            </div>
+            <span id="q-answered-tag" class="text-xs font-medium text-slate-400"></span>
+          </div>
+
+          <!-- Sinhala Instruction -->
+          <p class="text-xs sm:text-sm text-slate-500 mb-3">
+            වාක්‍යය සම්පූර්ණ කිරීමට වඩාත්ම ගැළපෙන සම්බන්ධක පදය (Conjunction) තෝරන්න:
+          </p>
+
+          <!-- Sentence Display -->
+          <h2 id="q-sentence" class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed mb-6 bg-slate-50/80 border border-slate-200/80 rounded-2xl p-4 sm:p-5">
+            Loading question...
+          </h2>
+
+          <!-- Options Grid -->
+          <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Feedback & Bilingual Explanation Panel -->
+          <div id="feedback-panel" class="hidden mt-6 rounded-2xl border p-4 sm:p-5">
+            <div class="flex items-start justify-between gap-3 mb-2">
+              <div id="feedback-title" class="text-base font-bold"></div>
+              <span id="feedback-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-full"></span>
+            </div>
+
+            <div class="bg-white/80 rounded-xl p-3 border border-black/5 mb-3">
+              <div class="text-xs font-semibold text-slate-500 mb-1">Completed Sentence / සම්පූර්ණ වාක්‍යය:</div>
+              <div id="completed-sentence" class="text-sm sm:text-base font-semibold text-slate-900"></div>
+            </div>
+
+            <div class="space-y-1.5 text-xs sm:text-sm">
+              <p id="explanation-en" class="text-slate-700 font-medium"></p>
+              <p id="explanation-si" class="text-slate-700"></p>
+            </div>
+          </div>
+
+          <!-- Previous / Next Controls -->
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button
+              id="prev-btn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm transition cursor-pointer"
+            >
+              ← Previous (පෙර)
+            </button>
+
+            <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+              <span>Keys: <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600">A–D</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600">1–4</kbd></span>
+              <span>•</span>
+              <span><kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600">→</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600">Enter</kbd> Next</span>
+            </div>
+
+            <button
+              id="next-btn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-sm shadow-xs transition cursor-pointer"
+            >
+              Next (ඊළඟ) →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Question Jumper Grid (4 cols) -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-slate-900">
+            ප්‍රශ්න අංක (Jump to Question)
+          </h3>
+          <span id="grid-progress-text" class="text-xs font-semibold text-slate-500">0 / 100 answered</span>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap gap-3 text-xs text-slate-600 mb-4 pb-3 border-b border-slate-100">
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm bg-indigo-600 inline-block"></span> Current
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Correct
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span> Incorrect
+          </span>
+          <span class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span> Answered (Exam)
+          </span>
+        </div>
+
+        <!-- Number Grid -->
+        <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-96 overflow-y-auto pr-1">
+          <!-- Populated by JS -->
+        </div>
+      </aside>
+    </div>
+
+    <!-- Summary / Results View (Hidden until clicked or finished) -->
+    <section id="summary-view" class="hidden bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-100">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Quiz Summary / ප්‍රතිඵල සාරාංශය</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+            ඔබගේ ප්‍රතිඵලය (Your Performance)
+          </h2>
+        </div>
+        <button
+          id="back-to-quiz-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          ← Back to Quiz (ප්‍රශ්න වෙත)
+        </button>
+      </div>
+
+      <!-- Top Metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+        <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-5">
+          <div class="text-xs font-semibold text-indigo-700 uppercase">Total Score / මුළු ලකුණු</div>
+          <div id="summary-score" class="text-3xl font-extrabold text-indigo-950 mt-1">0 / 100</div>
+          <div id="summary-attempted" class="text-xs text-indigo-700/80 mt-1">Attempted: 0 questions</div>
+        </div>
+
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-100 p-5">
+          <div class="text-xs font-semibold text-emerald-700 uppercase">Accuracy / නිවැරදි ප්‍රතිශතය</div>
+          <div id="summary-accuracy" class="text-3xl font-extrabold text-emerald-950 mt-1">0%</div>
+          <div class="text-xs text-emerald-700/80 mt-1">Based on answered questions</div>
+        </div>
+
+        <div class="rounded-2xl bg-slate-100 border border-slate-200 p-5">
+          <div class="text-xs font-semibold text-slate-600 uppercase">Time Spent / ගත වූ කාලය</div>
+          <div id="summary-time" class="text-3xl font-extrabold text-slate-900 mt-1 font-mono">00:00</div>
+          <div class="text-xs text-slate-500 mt-1">Elapsed quiz duration</div>
+        </div>
+      </div>
+
+      <!-- Part-wise Breakdown -->
+      <h3 class="text-base font-bold text-slate-900 mb-3">
+        කොටස් අනුව ප්‍රතිඵල (Part-wise Breakdown)
+      </h3>
+      <div id="part-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100">
+        <button
+          id="retry-incorrect-btn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-xs transition cursor-pointer"
+        >
+          Retry Incorrect Questions (වැරදුණු ප්‍රශ්න නැවත)
+        </button>
+        <button
+          id="summary-reset-btn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition cursor-pointer"
+        >
+          Start Fresh (මුල සිට අරඹන්න)
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    Conjunctions — 100 Multiple-Choice Practice Questions • Sinhala & English Interactive Learning Tool
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. ALL 100 CONJUNCTIONS QUESTIONS (EXACT PDF ACCURACY)
+    // =========================================================================
+    const PART_NAMES = {
+      1: { en: "Part 1: Basic Conjunctions", si: "1 කොටස: මූලික සම්බන්ධක පද" },
+      2: { en: "Part 2: Intermediate Conjunctions", si: "2 කොටස: මධ්‍යම සම්බන්ධක පද" },
+      3: { en: "Part 3: Advanced Conjunctions", si: "3 කොටස: උසස් සම්බන්ධක පද" },
+      4: { en: "Part 4: Mixed Practice", si: "4 කොටස: මිශ්‍ර පුහුණුව" }
+    };
+
+    const QUESTIONS = [
+      // PART 1 (1–25)
+      { id: 1, part: 1, q: "I was tired, ___ I went to bed early.", options: ["but", "so", "or", "because"], ans: 1, en: "'So' shows the result of being tired.", si: "'So' යොදා ඇත්තේ වෙහෙසට පත්වීමේ ප්‍රතිඵලය දැක්වීමටයි." },
+      { id: 2, part: 1, q: "She is poor ___ honest.", options: ["but", "because", "so", "or"], ans: 0, en: "'But' introduces a contrast between being poor and being honest.", si: "දුප්පත් වුවත් අවංක බව දැක්වීමට ප්‍රතිවිරෝධය පෙන්වන 'but' යෙදේ." },
+      { id: 3, part: 1, q: "I stayed at home ___ it was raining.", options: ["but", "because", "or", "so"], ans: 1, en: "'Because' gives the reason for staying at home.", si: "ගෙදර නතර වීමට හේතුව ('වැසි වැටෙමින් තිබූ නිසා') දැක්වීමට 'because' යෙදේ." },
+      { id: 4, part: 1, q: "Hurry up, ___ you will miss the bus.", options: ["and", "but", "or", "because"], ans: 2, en: "'Or' states an alternative/negative consequence if you don't hurry.", si: "ඉක්මන් නොවුණහොත් සිදුවන ප්‍රතිඵලය ('නැතිනම් / එසේ නොවුණහොත්') දැක්වීමට 'or' යෙදේ." },
+      { id: 5, part: 1, q: "He is intelligent ___ hardworking.", options: ["and", "but", "or", "although"], ans: 0, en: "'And' adds two positive qualities together.", si: "ධනාත්මක ගුණාංග දෙකක් ('බුද්ධිමත් සහ මහන්සි වී වැඩ කරන') එක් කිරීමට 'and' යෙදේ." },
+      { id: 6, part: 1, q: "I like tea ___ coffee.", options: ["but", "and", "because", "although"], ans: 1, en: "'And' connects two things the speaker likes.", si: "කැමති දේවල් දෙකක් ('තේ සහ කෝපි') සම්බන්ධ කිරීමට 'and' යෙදේ." },
+      { id: 7, part: 1, q: "She was ill, ___ she went to school.", options: ["so", "because", "but", "or"], ans: 2, en: "'But' shows contrast: despite being ill, she went to school.", si: "අසනීපයෙන් සිටියද පාසල් ගිය බව පෙන්වන ප්‍රතිවිරෝධයට 'but' යෙදේ." },
+      { id: 8, part: 1, q: "You can have tea ___ coffee.", options: ["and", "or", "but", "because"], ans: 1, en: "'Or' offers a choice between tea and coffee.", si: "තේ හෝ කෝපි අතරින් තේරීමක් ('හෝ') ලබා දීමට 'or' යෙදේ." },
+      { id: 9, part: 1, q: "He failed ___ he did not study.", options: ["because", "but", "or", "and"], ans: 0, en: "'Because' explains why he failed.", si: "ඔහු අසමත් වීමට හේතුව ('පාඩම් නොකළ නිසා') දැක්වීමට 'because' යෙදේ." },
+      { id: 10, part: 1, q: "I will call you ___ I arrive.", options: ["but", "when", "or", "so"], ans: 1, en: "'When' indicates the time of calling.", si: "පැමිණි විට ('...විට') ඇමතුමක් දෙන බව දැක්වීමට 'when' යෙදේ." },
+      { id: 11, part: 1, q: "She is beautiful ___ kind.", options: ["and", "but", "because", "although"], ans: 0, en: "'And' links two complimentary adjectives.", si: "ගුණාංග දෙකක් ('ලස්සන සහ කරුණාවන්ත') සම්බන්ධ කිරීමට 'and' යෙදේ." },
+      { id: 12, part: 1, q: "He worked hard ___ he passed the exam.", options: ["but", "so", "or", "although"], ans: 1, en: "'So' shows the result of working hard.", si: "මහන්සි වී වැඩ කිරීමේ ප්‍රතිඵලය ('එබැවින් / ඒ නිසා') දැක්වීමට 'so' යෙදේ." },
+      { id: 13, part: 1, q: "I cannot go ___ I am busy.", options: ["because", "but", "or", "and"], ans: 0, en: "'Because' states the reason for not being able to go.", si: "යා නොහැකි වීමට හේතුව ('කාර්යබහුල නිසා') දැක්වීමට 'because' යෙදේ." },
+      { id: 14, part: 1, q: "Wait here ___ I return.", options: ["until", "because", "but", "or"], ans: 0, en: "'Until' shows up to the time of returning.", si: "මම ආපසු එන තුරු ('...තුරු') මෙහි රැඳී සිටින ලෙස පැවසීමට 'until' යෙදේ." },
+      { id: 15, part: 1, q: "He is young ___ wise.", options: ["but", "so", "because", "or"], ans: 0, en: "'But' contrasts being young with being wise.", si: "වයසින් බාල වුවත් ප්‍රඥාවන්ත බව දැක්වීමට 'but' යෙදේ." },
+      { id: 16, part: 1, q: "Study hard ___ you will succeed.", options: ["and", "but", "or", "although"], ans: 0, en: "'And' here connects an action with its expected positive outcome.", si: "හොඳින් ඉගෙන ගන්න, එවිට ('සහ / එවිට') ඔබ සාර්ථක වනු ඇත යන්නට 'and' යෙදේ." },
+      { id: 17, part: 1, q: "She cried ___ she was sad.", options: ["because", "but", "or", "and"], ans: 0, en: "'Because' gives the cause of crying.", si: "ඇය හැඬීමට හේතුව ('දුකෙන් සිටි නිසා') දැක්වීමට 'because' යෙදේ." },
+      { id: 18, part: 1, q: "I will go ___ you come with me.", options: ["if", "but", "or", "because"], ans: 0, en: "'If' introduces a condition.", si: "ඔබ මා සමඟ පැමිණියහොත් ('නම් / ...හොත්') යන කොන්දේසිය දැක්වීමට 'if' යෙදේ." },
+      { id: 19, part: 1, q: "He was hungry ___ he ate some food.", options: ["so", "but", "although", "or"], ans: 0, en: "'So' indicates the consequence of being hungry.", si: "බඩගිනි වූ නිසා ('එබැවින්') ආහාර ගත් බව දැක්වීමට 'so' යෙදේ." },
+      { id: 20, part: 1, q: "I waited ___ he came.", options: ["until", "because", "but", "so"], ans: 0, en: "'Until' marks the time up to which waiting continued.", si: "ඔහු එන තුරු ('...තුරු') මා බලා සිටි බව දැක්වීමට 'until' යෙදේ." },
+      { id: 21, part: 1, q: "She is neither rich ___ famous.", options: ["or", "nor", "and", "but"], ans: 1, en: "Correlative pair is 'neither ... nor'.", si: "'Neither' සමඟ සැමවිටම යෙදෙන්නේ 'nor' ('...වත් ...වත් නොවේ') යන්නයි." },
+      { id: 22, part: 1, q: "He is ___ a teacher but also a writer.", options: ["either", "neither", "not only", "whether"], ans: 2, en: "Correlative pair is 'not only ... but also'.", si: "'...but also' සමඟ යෙදෙන්නේ 'not only' ('...පමණක් නොව ...ද') යන්නයි." },
+      { id: 23, part: 1, q: "___ you study hard, you will pass.", options: ["If", "But", "Or", "Because"], ans: 0, en: "'If' introduces the condition for passing.", si: "ඔබ හොඳින් පාඩම් කළහොත් ('නම්') සමත් වන බව දැක්වීමට 'If' යෙදේ." },
+      { id: 24, part: 1, q: "I like him ___ he is honest.", options: ["because", "but", "or", "although"], ans: 0, en: "'Because' gives the reason for liking him.", si: "ඔහුට කැමති වීමට හේතුව ('අවංක නිසා') දැක්වීමට 'because' යෙදේ." },
+      { id: 25, part: 1, q: "She smiled ___ she saw me.", options: ["when", "but", "or", "so"], ans: 0, en: "'When' shows the moment she smiled.", si: "මා දුටු විට ('...විට') ඇය සිනාසුණු බව දැක්වීමට 'when' යෙදේ." },
+
+      // PART 2 (26–50)
+      { id: 26, part: 2, q: "___ he was tired, he continued working.", options: ["Because", "Although", "So", "And"], ans: 1, en: "'Although' shows contrast: tired yet kept working.", si: "වෙහෙසට පත්ව සිටියද ('නමුත් / ...වුවද') වැඩ දිගටම කළ බව දැක්වීමට 'Although' යෙදේ." },
+      { id: 27, part: 2, q: "I will wait here ___ you return.", options: ["until", "because", "but", "or"], ans: 0, en: "'Until' indicates waiting up to the time of return.", si: "ඔබ ආපසු එන තුරු ('...තුරු') මෙහි බලා සිටින බවට 'until' යෙදේ." },
+      { id: 28, part: 2, q: "You will not succeed ___ you work hard.", options: ["if", "unless", "because", "and"], ans: 1, en: "'Unless' means 'except if' / 'if you do not'.", si: "ඔබ මහන්සි වී වැඩ නොකළහොත් ('මිස / ...නොකළහොත්') යන අරුතට 'unless' යෙදේ." },
+      { id: 29, part: 2, q: "He is taller ___ his brother.", options: ["than", "but", "because", "so"], ans: 0, en: "Comparative adjective 'taller' takes 'than'.", si: "සංසන්දනය කිරීමේදී ('taller ... than' — ...ට වඩා) 'than' යෙදේ." },
+      { id: 30, part: 2, q: "I don't know ___ he will come.", options: ["whether", "because", "but", "so"], ans: 0, en: "'Whether' introduces uncertainty/alternatives (yes or no).", si: "ඔහු පැමිණේද නැද්ද ('ද යන්න') යන අවිනිශ්චිතතාව දැක්වීමට 'whether' යෙදේ." },
+      { id: 31, part: 2, q: "She stayed at home ___ she was sick.", options: ["although", "because", "but", "or"], ans: 1, en: "'Because' gives the reason she stayed home.", si: "ඇය අසනීප වූ නිසා ('...නිසා') ගෙදර නතර වූ බවට 'because' යෙදේ." },
+      { id: 32, part: 2, q: "Take an umbrella ___ it rains.", options: ["in case", "although", "but", "so"], ans: 0, en: "'In case' means as a precaution in event of rain.", si: "වැසි වැටුණොත් ('...හොත් / යම් හෙයකින්') පූර්වෝපායක් ලෙස 'in case' යෙදේ." },
+      { id: 33, part: 2, q: "He speaks ___ English and Sinhala.", options: ["either", "neither", "both", "whether"], ans: 2, en: "Correlative pair is 'both ... and'.", si: "'...and' සමඟ යෙදෙන්නේ 'both' ('දෙකම / ...සහ ...යන දෙකම') යන්නයි." },
+      { id: 34, part: 2, q: "___ you apologize, I will not forgive you.", options: ["Unless", "Because", "Although", "And"], ans: 0, en: "'Unless' means if you do not apologize.", si: "ඔබ සමාව නොඉල්ලුවහොත් ('...නොකළහොත්') සමාව නොදෙන බවට 'Unless' යෙදේ." },
+      { id: 35, part: 2, q: "I will help you ___ I have time.", options: ["if", "but", "or", "although"], ans: 0, en: "'If' states the condition for helping.", si: "මට කාලය තිබුණහොත් ('නම්') උදව් කරන බවට 'if' යෙදේ." },
+      { id: 36, part: 2, q: "She is not only clever ___ also beautiful.", options: ["and", "but", "or", "nor"], ans: 1, en: "'Not only' pairs with 'but also'.", si: "'Not only' සමඟ යෙදෙන්නේ 'but' ('...පමණක් නොව ...ද') යන්නයි." },
+      { id: 37, part: 2, q: "You can ___ stay here or leave now.", options: ["neither", "both", "either", "not only"], ans: 2, en: "'Either' pairs with 'or' for two options.", si: "'...or' සමඟ විකල්ප දෙකක් දැක්වීමට 'either' ('එක්කෝ ... නැතිනම්') යෙදේ." },
+      { id: 38, part: 2, q: "He was absent ___ he was ill.", options: ["because", "although", "but", "or"], ans: 0, en: "'Because' explains why he was absent.", si: "ඔහු අසනීප වූ නිසා ('...නිසා') නොපැමිණි බවට 'because' යෙදේ." },
+      { id: 39, part: 2, q: "___ it was raining, we went out.", options: ["Although", "Because", "So", "And"], ans: 0, en: "'Although' contrasts rain with going out.", si: "වැසි වැටෙමින් තිබුණද ('...වුවද') අපි එළියට ගිය බවට 'Although' යෙදේ." },
+      { id: 40, part: 2, q: "I will come ___ you invite me.", options: ["if", "but", "or", "because"], ans: 0, en: "'If' expresses the condition to come.", si: "ඔබ මට ආරාධනා කළහොත් ('නම්') එන බවට 'if' යෙදේ." },
+      { id: 41, part: 2, q: "She studied hard ___ she could pass the exam.", options: ["so that", "although", "but", "unless"], ans: 0, en: "'So that' expresses purpose ('in order that').", si: "විභාගය සමත් වීමට හැකි වන පිණිස ('...පිණිස / සඳහා') යන අරමුණට 'so that' යෙදේ." },
+      { id: 42, part: 2, q: "He is ___ intelligent nor hardworking.", options: ["either", "neither", "both", "not only"], ans: 1, en: "'Neither' pairs with 'nor'.", si: "'...nor' සමඟ යෙදෙන්නේ 'neither' ('...වත් ...වත් නොවේ') යන්නයි." },
+      { id: 43, part: 2, q: "You must leave now ___ you will be late.", options: ["or", "because", "and", "although"], ans: 0, en: "'Or' indicates the consequence of not leaving now.", si: "දැන්ම පිටත් විය යුතුයි, නැතිනම් ('හෝ / නැතිනම්') ප්‍රමාද වේවි යන්නට 'or' යෙදේ." },
+      { id: 44, part: 2, q: "I will go ___ you go.", options: ["wherever", "because", "although", "but"], ans: 0, en: "'Wherever' means 'to any place that'.", si: "ඔබ යන ඕනෑම තැනකට ('...ඕනෑම තැනකට') යන බවට 'wherever' යෙදේ." },
+      { id: 45, part: 2, q: "He talks ___ he knows everything.", options: ["as if", "because", "but", "unless"], ans: 0, en: "'As if' compares behavior to a hypothetical situation.", si: "ඔහු සියල්ල දන්නාක් මෙන් ('...මෙන් / ...වාගේ') කතා කරන බවට 'as if' යෙදේ." },
+      { id: 46, part: 2, q: "___ you are rich or poor, you should be kind.", options: ["Whether", "Because", "Although", "So"], ans: 0, en: "'Whether ... or' introduces two contrasting conditions.", si: "ඔබ පොහොසත් වුවත් දුප්පත් වුවත් ('...වුවත් ...වුවත්') යන අරුතට 'Whether' යෙදේ." },
+      { id: 47, part: 2, q: "She waited ___ her mother arrived.", options: ["until", "because", "but", "or"], ans: 0, en: "'Until' shows waiting up to her mother's arrival.", si: "ඇගේ මව පැමිණෙන තුරු ('...තුරු') ඇය බලා සිටි බවට 'until' යෙදේ." },
+      { id: 48, part: 2, q: "I will not go ___ you come with me.", options: ["unless", "because", "although", "and"], ans: 0, en: "'Unless' states the negative condition ('if you don't').", si: "ඔබ මා සමඟ නොපැමිණියහොත් ('...නොහොත් / මිස') නොයන බවට 'unless' යෙදේ." },
+      { id: 49, part: 2, q: "He is as clever ___ his sister.", options: ["than", "as", "but", "or"], ans: 1, en: "Equal comparison uses 'as ... as'.", si: "සමාන සංසන්දනයකදී ('as clever as' — ...තරම්ම) දෙවන 'as' යෙදේ." },
+      { id: 50, part: 2, q: "We stayed inside ___ the weather was bad.", options: ["because", "although", "but", "or"], ans: 0, en: "'Because' gives the reason for staying inside.", si: "කාලගුණය අයහපත් වූ නිසා ('...නිසා') ඇතුළත රැඳී සිටි බවට 'because' යෙදේ." },
+
+      // PART 3 (51–75)
+      { id: 51, part: 3, q: "Hardly had I arrived ___ it started raining.", options: ["than", "when", "then", "while"], ans: 1, en: "'Hardly ... when' is the standard correlative structure.", si: "'Hardly' සමඟ යෙදෙන්නේ 'when' ('...වූ විගසම / ...සැණින්') යන්නයි." },
+      { id: 52, part: 3, q: "No sooner had he arrived ___ the meeting began.", options: ["when", "than", "while", "because"], ans: 1, en: "'No sooner ... than' is the standard correlative structure.", si: "'No sooner' සමඟ සැමවිටම යෙදෙන්නේ 'than' ('...වූ වහාම') යන්නයි." },
+      { id: 53, part: 3, q: "Scarcely had she entered ___ the phone rang.", options: ["than", "when", "because", "although"], ans: 1, en: "'Scarcely ... when' is the standard correlative structure.", si: "'Scarcely' සමඟ යෙදෙන්නේ 'when' ('...වූ සැණින්') යන්නයි." },
+      { id: 54, part: 3, q: "He is both intelligent ___ diligent.", options: ["or", "nor", "and", "but"], ans: 2, en: "'Both' pairs with 'and'.", si: "'Both' සමඟ යෙදෙන්නේ 'and' ('...සහ ...යන දෙකම') යන්නයි." },
+      { id: 55, part: 3, q: "Neither my father ___ my mother was at home.", options: ["or", "nor", "and", "but"], ans: 1, en: "'Neither' pairs with 'nor'.", si: "'Neither' සමඟ යෙදෙන්නේ 'nor' ('පියා වත් මව වත්') යන්නයි." },
+      { id: 56, part: 3, q: "You must finish your work ___ you go out.", options: ["before", "because", "although", "but"], ans: 0, en: "'Before' indicates finishing work prior to going out.", si: "එළියට යාමට පෙර ('...ට පෙර') වැඩ අවසන් කළ යුතු බවට 'before' යෙදේ." },
+      { id: 57, part: 3, q: "I will phone you ___ I reach home.", options: ["as soon as", "although", "unless", "but"], ans: 0, en: "'As soon as' means immediately after reaching home.", si: "නිවසට ළඟා වූ වහාම ('...වූ වහාම') දුරකථනයෙන් කතා කරන බවට 'as soon as' යෙදේ." },
+      { id: 58, part: 3, q: "He behaved ___ he were the owner.", options: ["as if", "because", "although", "so"], ans: 0, en: "'As if' introduces an unreal/imaginary comparison.", si: "ඔහු හිමිකරු මෙන් ('...මෙන්') හැසිරුණු බව දැක්වීමට 'as if' යෙදේ." },
+      { id: 59, part: 3, q: "___ you work hard, you cannot succeed.", options: ["Unless", "If", "Because", "When"], ans: 0, en: "'Unless' means if you do not work hard.", si: "ඔබ මහන්සි වී වැඩ නොකළහොත් ('...නොකළහොත්') සාර්ථක විය නොහැකි බවට 'Unless' යෙදේ." },
+      { id: 60, part: 3, q: "She went to school ___ she had a fever.", options: ["although", "because", "so", "and"], ans: 0, en: "'Although' contrasts having a fever with going to school.", si: "උණ තිබියදීත් ('...වුවද') ඇය පාසල් ගිය බවට 'although' යෙදේ." },
+      { id: 61, part: 3, q: "He ran fast ___ he could catch the train.", options: ["so that", "although", "unless", "but"], ans: 0, en: "'So that' states the purpose of running fast.", si: "දුම්රිය අල්ලා ගැනීමේ අරමුණින් ('...පිණිස') වේගයෙන් දිවූ බවට 'so that' යෙදේ." },
+      { id: 62, part: 3, q: "I don't know ___ she is married or not.", options: ["whether", "because", "although", "so"], ans: 0, en: "'Whether' introduces a choice/question ('or not').", si: "ඇය විවාහකද නැද්ද ('ද යන්න') දැක්වීමට 'whether' යෙදේ." },
+      { id: 63, part: 3, q: "___ he is rich, he is unhappy.", options: ["Although", "Because", "So", "And"], ans: 0, en: "'Although' shows contrast between wealth and unhappiness.", si: "පොහොසත් වුවද ('...වුවද') ඔහු අතෘප්තිමත් බවට 'Although' යෙදේ." },
+      { id: 64, part: 3, q: "We cannot start ___ everyone arrives.", options: ["until", "because", "although", "but"], ans: 0, en: "'Until' sets the time point when starting becomes possible.", si: "සැමදෙනාම පැමිණෙන තුරු ('...තුරු') ආරම්භ කළ නොහැකි බවට 'until' යෙදේ." },
+      { id: 65, part: 3, q: "He speaks English ___ he were a native speaker.", options: ["as if", "because", "unless", "so"], ans: 0, en: "'As if' expresses a hypothetical comparison.", si: "ඔහු ස්වදේශික කථිකයෙකු මෙන් ('...මෙන්') ඉංග්‍රීසි කතා කරන බවට 'as if' යෙදේ." },
+      { id: 66, part: 3, q: "You may go ___ you finish your homework.", options: ["after", "although", "because", "but"], ans: 0, en: "'After' shows the sequence of events.", si: "ගෙදර වැඩ අවසන් කළ පසු ('...පසු') යා හැකි බවට 'after' යෙදේ." },
+      { id: 67, part: 3, q: "I will support you ___ you are right.", options: ["as long as", "although", "unless", "or"], ans: 0, en: "'As long as' means provided that / on condition that.", si: "ඔබ නිවැරදි වන තාක් කල් ('...තාක් කල් / නම්') සහාය දෙන බවට 'as long as' යෙදේ." },
+      { id: 68, part: 3, q: "___ it rains, the match will be cancelled.", options: ["If", "Although", "But", "And"], ans: 0, en: "'If' introduces the condition for cancellation.", si: "වැසි වැටුණහොත් ('නම්') තරඟය අවලංගු වන බවට 'If' යෙදේ." },
+      { id: 69, part: 3, q: "She was so tired ___ she could hardly walk.", options: ["that", "than", "but", "or"], ans: 0, en: "'So ... that' shows degree and consequence.", si: "'so tired that' ('...තරම් ... යත්') ප්‍රතිඵලය දැක්වීමට 'that' යෙදේ." },
+      { id: 70, part: 3, q: "He is more hardworking ___ his brother.", options: ["as", "than", "but", "or"], ans: 1, en: "'More hardworking' compares two people using 'than'.", si: "සහෝදරයාට වඩා ('...ට වඩා') මහන්සි වී වැඩ කරන බවට 'than' යෙදේ." },
+      { id: 71, part: 3, q: "I will stay here ___ you need me.", options: ["as long as", "although", "because", "but"], ans: 0, en: "'As long as' indicates duration based on need.", si: "ඔබට මාව අවශ්‍ය තාක් කල් ('...තාක් කල්') මෙහි රැඳී සිටින බවට 'as long as' යෙදේ." },
+      { id: 72, part: 3, q: "___ he apologized, she did not forgive him.", options: ["Although", "Because", "So", "And"], ans: 0, en: "'Although' contrasts apologizing with not forgiving.", si: "සමාව ඉල්ලුවද ('...වුවද') ඇය සමාව නොදුන් බවට 'Although' යෙදේ." },
+      { id: 73, part: 3, q: "You can succeed ___ you try your best.", options: ["if", "unless", "although", "but"], ans: 0, en: "'If' gives the condition for success.", si: "ඔබ උපරිම උත්සාහ කළහොත් ('නම්') සාර්ථක විය හැකි බවට 'if' යෙදේ." },
+      { id: 74, part: 3, q: "She left early ___ she could catch the bus.", options: ["so that", "although", "unless", "but"], ans: 0, en: "'So that' expresses purpose.", si: "බස් රථය අල්ලා ගත හැකි වන පිණිස ('...පිණිස') කලින් පිටත් වූ බවට 'so that' යෙදේ." },
+      { id: 75, part: 3, q: "He continued working ___ he was exhausted.", options: ["even though", "because", "so", "and"], ans: 0, en: "'Even though' emphasizes strong contrast.", si: "ඉතා වෙහෙසට පත්ව සිටියද ('...වුවද / තිබියදීත්') වැඩ කළ බවට 'even though' යෙදේ." },
+
+      // PART 4 (76–100)
+      { id: 76, part: 4, q: "I will visit you ___ I am free.", options: ["when", "but", "or", "although"], ans: 0, en: "'When' indicates the time of visiting.", si: "මට විවේකයක් ලැබුණු විට ('...විට') හමුවීමට එන බවට 'when' යෙදේ." },
+      { id: 77, part: 4, q: "He cannot read ___ write.", options: ["and", "or", "but", "because"], ans: 1, en: "In negative clauses, 'or' is normally used to join alternatives ('cannot read or write').", si: "සෘණ වාක්‍යයක ('cannot') විකල්ප දෙකක් ('කියවන්නට හෝ ලියන්නට') සම්බන්ධ කිරීමට 'or' යෙදේ." },
+      { id: 78, part: 4, q: "She is poor ___ she is happy.", options: ["but", "because", "so", "or"], ans: 0, en: "'But' contrasts being poor with being happy.", si: "දුප්පත් වුවත් ('නමුත්') ඇය සතුටින් සිටින බවට 'but' යෙදේ." },
+      { id: 79, part: 4, q: "___ you hurry, you will miss the train.", options: ["If", "Unless", "Because", "Although"], ans: 1, en: "'Unless' means 'if you do not hurry' (miss the train if not hurrying).", si: "ඔබ ඉක්මන් නොවුණහොත් ('...නොකළහොත්') දුම්රිය මඟ හැරේවි යන්නට 'Unless' යෙදේ." },
+      { id: 80, part: 4, q: "I know ___ he is telling the truth.", options: ["that", "but", "or", "although"], ans: 0, en: "'That' introduces the noun clause object of 'know'.", si: "ඔහු සත්‍ය පවසන බව ('...බව / යන්න') දැක්වීමට 'that' යෙදේ." },
+      { id: 81, part: 4, q: "He went out ___ it was raining heavily.", options: ["although", "because", "so", "and"], ans: 0, en: "'Although' shows contrast with heavy rain.", si: "තදින් වැසි වැටෙමින් තිබුණද ('...වුවද') ඔහු එළියට ගිය බවට 'although' යෙදේ." },
+      { id: 82, part: 4, q: "Wait here ___ I come back.", options: ["till", "because", "but", "or"], ans: 0, en: "'Till' is similar to 'until' in denoting time up to return.", si: "මම ආපසු එන තුරු ('...තුරු') මෙහි රැඳී සිටින ලෙස පැවසීමට 'till' යෙදේ." },
+      { id: 83, part: 4, q: "She is ___ a doctor or a nurse.", options: ["neither", "either", "both", "not only"], ans: 1, en: "'Either' pairs with 'or'.", si: "'...or' සමඟ යෙදෙන්නේ 'either' ('වෛද්‍යවරියක් හෝ හෙදියක්') යන්නයි." },
+      { id: 84, part: 4, q: "He is neither lazy ___ careless.", options: ["or", "nor", "and", "but"], ans: 1, en: "'Neither' pairs with 'nor'.", si: "'Neither' සමඟ යෙදෙන්නේ 'nor' ('කම්මැලි වත් නොසැලකිලිමත් වත්') යන්නයි." },
+      { id: 85, part: 4, q: "I will help you ___ you ask me.", options: ["if", "although", "but", "or"], ans: 0, en: "'If' gives the condition for helping.", si: "ඔබ මගෙන් ඇසුවහොත් ('නම්') උදව් කරන බවට 'if' යෙදේ." },
+      { id: 86, part: 4, q: "He worked hard ___ he could support his family.", options: ["so that", "although", "unless", "but"], ans: 0, en: "'So that' expresses purpose.", si: "පවුල නඩත්තු කළ හැකි වන පිණිස ('...පිණිස') මහන්සි වී වැඩ කළ බවට 'so that' යෙදේ." },
+      { id: 87, part: 4, q: "___ I was walking, I saw an accident.", options: ["While", "Because", "Unless", "But"], ans: 0, en: "'While' indicates an ongoing action during which something happened.", si: "මා ඇවිදිමින් සිටියදී ('...අතරතුර / ...දී') අනතුරක් දුටු බවට 'While' යෙදේ." },
+      { id: 88, part: 4, q: "She is older ___ I am.", options: ["as", "than", "but", "or"], ans: 1, en: "Comparative 'older' is followed by 'than'.", si: "මට වඩා ('...ට වඩා') වැඩිමහල් බව දැක්වීමට 'than' යෙදේ." },
+      { id: 89, part: 4, q: "You should exercise ___ you want to stay healthy.", options: ["if", "although", "but", "or"], ans: 0, en: "'If' states the condition.", si: "නිරෝගීව සිටීමට අවශ්‍ය නම් ('නම්') ව්‍යායාම් කළ යුතු බවට 'if' යෙදේ." },
+      { id: 90, part: 4, q: "He was punished ___ he had broken the rules.", options: ["because", "although", "but", "or"], ans: 0, en: "'Because' gives the reason for punishment.", si: "නීති කඩ කළ නිසා ('...නිසා') ඔහුට දඬුවම් කළ බවට 'because' යෙදේ." },
+      { id: 91, part: 4, q: "I will not leave ___ you return.", options: ["until", "because", "although", "and"], ans: 0, en: "'Until' marks the point until which leaving won't happen.", si: "ඔබ ආපසු එන තුරු ('...තුරු') පිටව නොයන බවට 'until' යෙදේ." },
+      { id: 92, part: 4, q: "___ he is poor, he helps others.", options: ["Although", "Because", "So", "Or"], ans: 0, en: "'Although' contrasts being poor with helping others.", si: "දුප්පත් වුවද ('...වුවද') ඔහු අන් අයට උදව් කරන බවට 'Although' යෙදේ." },
+      { id: 93, part: 4, q: "She can speak ___ French and German.", options: ["neither", "either", "both", "whether"], ans: 2, en: "'Both' pairs with 'and'.", si: "'...and' සමඟ භාෂා දෙකම දැක්වීමට 'both' ('ප්‍රංශ සහ ජර්මානු යන දෙකම') යෙදේ." },
+      { id: 94, part: 4, q: "He studied hard ___ he failed the examination.", options: ["but", "so", "because", "and"], ans: 0, en: "'But' shows unexpected contrast.", si: "හොඳින් ඉගෙන ගත්තද ('නමුත්') විභාගය අසමත් වූ බවට 'but' යෙදේ." },
+      { id: 95, part: 4, q: "I will go to the party ___ I am invited.", options: ["if", "although", "unless", "because"], ans: 0, en: "'If' introduces the condition of being invited.", si: "මට ආරාධනා කළහොත් ('නම්') සාදයට යන බවට 'if' යෙදේ." },
+      { id: 96, part: 4, q: "___ you like it or not, you must do it.", options: ["Whether", "Because", "Although", "So"], ans: 0, en: "'Whether ... or not' indicates it is mandatory regardless of preference.", si: "ඔබ කැමති වුවත් නැතත් ('...වුවත් නැතත්') එය කළ යුතු බවට 'Whether' යෙදේ." },
+      { id: 97, part: 4, q: "He is ___ honest but also kind.", options: ["not only", "neither", "either", "whether"], ans: 0, en: "'Not only' pairs with 'but also'.", si: "'...but also' සමඟ යෙදෙන්නේ 'not only' ('අවංක පමණක් නොව') යන්නයි." },
+      { id: 98, part: 4, q: "She waited ___ the rain stopped.", options: ["until", "because", "although", "but"], ans: 0, en: "'Until' shows waiting up to when the rain stopped.", si: "වැස්ස නතර වන තුරු ('...තුරු') ඇය බලා සිටි බවට 'until' යෙදේ." },
+      { id: 99, part: 4, q: "He failed ___ he had worked hard.", options: ["although", "because", "so", "and"], ans: 0, en: "'Although' contrasts working hard with failing.", si: "මහන්සි වී වැඩ කළද ('...වුවද') ඔහු අසමත් වූ බවට 'although' යෙදේ." },
+      { id: 100, part: 4, q: "I will tell you the truth ___ you promise to keep it secret.", options: ["if", "although", "but", "or"], ans: 0, en: "'If' introduces the promise condition.", si: "එය රහසක් ලෙස තබා ගැනීමට පොරොන්දු වුවහොත් ('නම්') සත්‍ය පවසන බවට 'if' යෙදේ." }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      activePart: "ALL",        // "ALL" | "1" | "2" | "3" | "4" | "INCORRECT"
+      filteredIds: QUESTIONS.map(q => q.id),
+      currentIndex: 0,          // index within filteredIds
+      mode: "instant",          // "instant" | "exam"
+      answers: {},              // { [questionId]: optionIndex (0..3) }
+      secondsElapsed: 0,
+      timerRunning: true,
+      view: "quiz"              // "quiz" | "summary"
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // =========================================================================
+    // 3. DOM REFERENCES
+    // =========================================================================
+    const el = {
+      headerScore: document.getElementById("header-score"),
+      headerTotal: document.getElementById("header-total"),
+      timerDisplay: document.getElementById("timer-display"),
+      toggleTimerBtn: document.getElementById("toggle-timer-btn"),
+      progressBar: document.getElementById("progress-bar"),
+      statusBanner: document.getElementById("status-banner"),
+      partButtons: document.querySelectorAll(".part-btn"),
+      modeInstant: document.getElementById("mode-instant"),
+      modeExam: document.getElementById("mode-exam"),
+      resetQuizBtn: document.getElementById("reset-quiz-btn"),
+      showSummaryBtn: document.getElementById("show-summary-btn"),
+      backToQuizBtn: document.getElementById("back-to-quiz-btn"),
+      quizView: document.getElementById("quiz-view"),
+      summaryView: document.getElementById("summary-view"),
+      qBadge: document.getElementById("q-badge"),
+      qPartLabel: document.getElementById("q-part-label"),
+      qAnsweredTag: document.getElementById("q-answered-tag"),
+      qSentence: document.getElementById("q-sentence"),
+      optionsContainer: document.getElementById("options-container"),
+      feedbackPanel: document.getElementById("feedback-panel"),
+      feedbackTitle: document.getElementById("feedback-title"),
+      feedbackPill: document.getElementById("feedback-pill"),
+      completedSentence: document.getElementById("completed-sentence"),
+      explanationEn: document.getElementById("explanation-en"),
+      explanationSi: document.getElementById("explanation-si"),
+      prevBtn: document.getElementById("prev-btn"),
+      nextBtn: document.getElementById("next-btn"),
+      questionGrid: document.getElementById("question-grid"),
+      gridProgressText: document.getElementById("grid-progress-text"),
+      summaryScore: document.getElementById("summary-score"),
+      summaryAttempted: document.getElementById("summary-attempted"),
+      summaryAccuracy: document.getElementById("summary-accuracy"),
+      summaryTime: document.getElementById("summary-time"),
+      partBreakdown: document.getElementById("part-breakdown"),
+      retryIncorrectBtn: document.getElementById("retry-incorrect-btn"),
+      summaryResetBtn: document.getElementById("summary-reset-btn")
+    };
+
+    // =========================================================================
+    // 4. HELPER FUNCTIONS
+    // =========================================================================
+    function showBanner(message, type = "info") {
+      const styles = {
+        info: "bg-indigo-50 border-indigo-200 text-indigo-800",
+        warn: "bg-amber-50 border-amber-200 text-amber-800",
+        success: "bg-emerald-50 border-emerald-200 text-emerald-800"
+      };
+      el.statusBanner.className = `mt-3 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium border ${styles[type] || styles.info}`;
+      el.statusBanner.textContent = message;
+      el.statusBanner.classList.remove("hidden");
+    }
+
+    function hideBanner() {
+      el.statusBanner.classList.add("hidden");
+    }
+
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS.find(q => q.id === id);
+    }
+
+    function getCurrentQuestion() {
+      const qid = state.filteredIds[state.currentIndex];
+      return getQuestionById(qid) || QUESTIONS[0];
+    }
+
+    function calculateStats() {
+      let correctCount = 0;
+      let answeredCount = 0;
+
+      for (const q of QUESTIONS) {
+        if (state.answers[q.id] !== undefined) {
+          answeredCount++;
+          if (state.answers[q.id] === q.ans) {
+            correctCount++;
+          }
+        }
+      }
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      return { correctCount, answeredCount, accuracy };
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildSentenceHtml(sentence, chosenWord, isCorrect) {
+      const safeSentence = escapeHtml(sentence);
+      if (!chosenWord) {
+        return safeSentence.replace(
+          "___",
+          `<span class="inline-block px-3 py-0.5 mx-1 rounded-lg bg-indigo-100 text-indigo-800 border border-dashed border-indigo-400">_____</span>`
+        );
+      }
+      const badgeClass = isCorrect
+        ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+        : "bg-indigo-100 text-indigo-800 border-indigo-300";
+      return safeSentence.replace(
+        "___",
+        `<span class="inline-block px-2.5 py-0.5 mx-1 rounded-lg font-extrabold border ${badgeClass}">${escapeHtml(chosenWord)}</span>`
+      );
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderHeaderAndProgress() {
+      const { correctCount, answeredCount } = calculateStats();
+      el.headerScore.textContent = correctCount;
+      el.headerTotal.textContent = QUESTIONS.length;
+      el.timerDisplay.textContent = formatTime(state.secondsElapsed);
+
+      const pct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      el.progressBar.style.width = `${pct}%`;
+      el.gridProgressText.textContent = `${answeredCount} / ${QUESTIONS.length} answered`;
+    }
+
+    function renderFilterStyles() {
+      el.partButtons.forEach(btn => {
+        const part = btn.dataset.part;
+        const active = state.activePart === part;
+        btn.className = active
+          ? "part-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white shadow-xs"
+          : "part-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+
+      if (state.mode === "instant") {
+        el.modeInstant.className = "px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-2xs transition cursor-pointer";
+        el.modeExam.className = "px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      } else {
+        el.modeExam.className = "px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold bg-white text-indigo-700 shadow-2xs transition cursor-pointer";
+        el.modeInstant.className = "px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      }
+    }
+
+    function renderQuestion() {
+      const q = getCurrentQuestion();
+      const userAns = state.answers[q.id];
+      const hasAnswered = userAns !== undefined;
+      const partInfo = PART_NAMES[q.part];
+
+      el.qBadge.textContent = `Question ${q.id} of 100 (${state.currentIndex + 1}/${state.filteredIds.length} in view)`;
+      el.qPartLabel.textContent = `${partInfo.en} • ${partInfo.si}`;
+      el.qAnsweredTag.textContent = hasAnswered
+        ? (state.mode === "exam" ? "Recorded (සටහන් විය)" : (userAns === q.ans ? "✓ Correct" : "✗ Incorrect"))
+        : "Not answered yet";
+
+      const showInstantFeedback = hasAnswered && state.mode === "instant";
+      const highlightedWord = showInstantFeedback ? q.options[q.ans] : (hasAnswered ? q.options[userAns] : null);
+      el.qSentence.innerHTML = buildSentenceHtml(q.q, highlightedWord, showInstantFeedback ? true : false);
+
+      // Render A-D Options
+      el.optionsContainer.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cardStyle = "option-card w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-center gap-3 cursor-pointer ";
+        let badgeStyle = "w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ";
+
+        if (state.mode === "instant" && hasAnswered) {
+          if (idx === q.ans) {
+            cardStyle += "border-emerald-500 bg-emerald-50/90 text-emerald-950";
+            badgeStyle += "bg-emerald-600 text-white";
+          } else if (idx === userAns && idx !== q.ans) {
+            cardStyle += "border-rose-500 bg-rose-50/90 text-rose-950";
+            badgeStyle += "bg-rose-600 text-white";
+          } else {
+            cardStyle += "border-slate-200 bg-white text-slate-500 opacity-75";
+            badgeStyle += "bg-slate-100 text-slate-600";
+          }
+        } else if (state.mode === "exam" && idx === userAns) {
+          cardStyle += "border-indigo-600 bg-indigo-50/90 text-indigo-950";
+          badgeStyle += "bg-indigo-600 text-white";
+        } else {
+          cardStyle += "border-slate-200 bg-white hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800";
+          badgeStyle += "bg-slate-100 text-slate-700";
+        }
+
+        btn.className = cardStyle;
+        btn.innerHTML = `
+          <span class="${badgeStyle}">${LETTERS[idx]}</span>
+          <span class="font-semibold text-sm sm:text-base flex-1">${escapeHtml(optText)}</span>
+          ${state.mode === "instant" && hasAnswered && idx === q.ans ? '<span class="text-emerald-700 font-bold text-sm">✓</span>' : ""}
+          ${state.mode === "instant" && hasAnswered && idx === userAns && idx !== q.ans ? '<span class="text-rose-700 font-bold text-sm">✗</span>' : ""}
+        `;
+
+        btn.addEventListener("click", () => handleSelectOption(idx));
+        el.optionsContainer.appendChild(btn);
+      });
+
+      // Render Feedback Panel in Instant Mode
+      if (state.mode === "instant" && hasAnswered) {
+        const isCorrect = userAns === q.ans;
+        el.feedbackPanel.className = isCorrect
+          ? "mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 sm:p-5"
+          : "mt-6 rounded-2xl border border-rose-200 bg-rose-50/70 p-4 sm:p-5";
+        el.feedbackTitle.textContent = isCorrect
+          ? "නිවැරදියි! Correct Answer!"
+          : `වැරදියි! Correct Answer: (${LETTERS[q.ans]}) ${q.options[q.ans]}`;
+        el.feedbackTitle.className = isCorrect
+          ? "text-base font-bold text-emerald-900"
+          : "text-base font-bold text-rose-900";
+        el.feedbackPill.textContent = isCorrect ? "+1 Mark" : "0 Marks";
+        el.feedbackPill.className = isCorrect
+          ? "text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900"
+          : "text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900";
+
+        el.completedSentence.innerHTML = buildSentenceHtml(q.q, q.options[q.ans], true);
+        el.explanationEn.textContent = `EN: ${q.en}`;
+        el.explanationSi.textContent = `SI: ${q.si}`;
+        el.feedbackPanel.classList.remove("hidden");
+      } else {
+        el.feedbackPanel.classList.add("hidden");
+      }
+
+      // Prev / Next button states
+      el.prevBtn.disabled = state.currentIndex <= 0;
+      el.nextBtn.disabled = state.currentIndex >= state.filteredIds.length - 1;
+    }
+
+    function renderQuestionGrid() {
+      const currentQ = getCurrentQuestion();
+      el.questionGrid.innerHTML = "";
+
+      state.filteredIds.forEach((qid, idx) => {
+        const q = getQuestionById(qid);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isCurrent = q.id === currentQ.id;
+        const userAns = state.answers[q.id];
+        const hasAnswered = userAns !== undefined;
+
+        let cls = "h-9 rounded-lg text-xs font-bold transition cursor-pointer flex items-center justify-center ";
+        if (isCurrent) {
+          cls += "bg-indigo-600 text-white ring-2 ring-indigo-300";
+        } else if (hasAnswered) {
+          if (state.mode === "exam") {
+            cls += "bg-amber-400 text-slate-950 hover:bg-amber-500";
+          } else if (userAns === q.ans) {
+            cls += "bg-emerald-500 text-white hover:bg-emerald-600";
+          } else {
+            cls += "bg-rose-500 text-white hover:bg-rose-600";
+          }
+        } else {
+          cls += "bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+
+        btn.className = cls;
+        btn.textContent = q.id;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          switchView("quiz");
+          renderAll();
+        });
+        el.questionGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      const { correctCount, answeredCount, accuracy } = calculateStats();
+      el.summaryScore.textContent = `${correctCount} / ${QUESTIONS.length}`;
+      el.summaryAttempted.textContent = `Attempted: ${answeredCount} of ${QUESTIONS.length} questions`;
+      el.summaryAccuracy.textContent = `${accuracy}%`;
+      el.summaryTime.textContent = formatTime(state.secondsElapsed);
+
+      el.partBreakdown.innerHTML = "";
+      [1, 2, 3, 4].forEach(partNum => {
+        const partQuestions = QUESTIONS.filter(q => q.part === partNum);
+        const partCorrect = partQuestions.filter(q => state.answers[q.id] === q.ans).length;
+        const partAnswered = partQuestions.filter(q => state.answers[q.id] !== undefined).length;
+        const partPct = Math.round((partCorrect / partQuestions.length) * 100);
+
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-slate-200 bg-slate-50/70 p-4";
+        card.innerHTML = `
+          <div class="text-xs font-bold text-indigo-600">${PART_NAMES[partNum].en}</div>
+          <div class="text-xs text-slate-600 mb-2">${PART_NAMES[partNum].si}</div>
+          <div class="text-2xl font-extrabold text-slate-900">${partCorrect} <span class="text-sm font-medium text-slate-500">/ ${partQuestions.length}</span></div>
+          <div class="text-xs text-slate-500 mt-1">Answered: ${partAnswered}/${partQuestions.length} • ${partPct}%</div>
+          <div class="w-full bg-slate-200 h-2 rounded-full mt-2.5 overflow-hidden">
+            <div class="bg-indigo-600 h-2 rounded-full" style="width: ${partPct}%"></div>
+          </div>
+        `;
+        el.partBreakdown.appendChild(card);
+      });
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      if (viewName === "summary") {
+        renderSummary();
+        el.quizView.classList.add("hidden");
+        el.summaryView.classList.remove("hidden");
+      } else {
+        el.summaryView.classList.add("hidden");
+        el.quizView.classList.remove("hidden");
+      }
+    }
+
+    function renderAll() {
+      renderHeaderAndProgress();
+      renderFilterStyles();
+      renderQuestion();
+      renderQuestionGrid();
+      if (state.view === "summary") {
+        renderSummary();
+      }
+    }
+
+    // =========================================================================
+    // 6. EVENT HANDLERS
+    // =========================================================================
+    function handleSelectOption(optionIdx) {
+      const q = getCurrentQuestion();
+      state.answers[q.id] = optionIdx;
+      hideBanner();
+      renderAll();
+    }
+
+    function applyPartFilter(partValue) {
+      state.activePart = partValue;
+      if (partValue === "ALL") {
+        state.filteredIds = QUESTIONS.map(q => q.id);
+      } else {
+        const pNum = Number(partValue);
+        state.filteredIds = QUESTIONS.filter(q => q.part === pNum).map(q => q.id);
+      }
+      state.currentIndex = 0;
+      hideBanner();
+      switchView("quiz");
+      renderAll();
+    }
+
+    function goNext() {
+      if (state.currentIndex < state.filteredIds.length - 1) {
+        state.currentIndex++;
+        renderAll();
+      } else if (state.mode === "exam") {
+        switchView("summary");
+      }
+    }
+
+    function goPrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderAll();
+      }
+    }
+
+    function resetQuiz() {
+      state.answers = {};
+      state.secondsElapsed = 0;
+      state.timerRunning = true;
+      el.toggleTimerBtn.textContent = "Pause";
+      applyPartFilter("ALL");
+      showBanner("Quiz reset! සියලුම ලකුණු හා වේලාව යළි ආරම්භ කරන ලදී.", "info");
+    }
+
+    function retryIncorrectQuestions() {
+      const incorrectIds = QUESTIONS
+        .filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans)
+        .map(q => q.id);
+
+      if (incorrectIds.length === 0) {
+        switchView("quiz");
+        showBanner("වැරදුණු ප්‍රශ්න කිසිවක් නොමැත! No incorrect questions found to retry.", "success");
+        return;
+      }
+
+      incorrectIds.forEach(id => {
+        delete state.answers[id];
+      });
+
+      state.activePart = "INCORRECT";
+      state.filteredIds = incorrectIds;
+      state.currentIndex = 0;
+      state.mode = "instant";
+      switchView("quiz");
+      renderAll();
+      showBanner(`Retrying ${incorrectIds.length} incorrect question(s) in Instant Feedback mode.`, "warn");
+    }
+
+    // Part buttons
+    el.partButtons.forEach(btn => {
+      btn.addEventListener("click", () => applyPartFilter(btn.dataset.part));
+    });
+
+    // Mode buttons
+    el.modeInstant.addEventListener("click", () => {
+      state.mode = "instant";
+      renderAll();
+    });
+
+    el.modeExam.addEventListener("click", () => {
+      state.mode = "exam";
+      showBanner("Exam Mode activated: Answers are recorded without instant pop-ups until you view Results.", "info");
+      renderAll();
+    });
+
+    // Navigation buttons
+    el.prevBtn.addEventListener("click", goPrev);
+    el.nextBtn.addEventListener("click", goNext);
+    el.resetQuizBtn.addEventListener("click", resetQuiz);
+    el.summaryResetBtn.addEventListener("click", resetQuiz);
+    el.showSummaryBtn.addEventListener("click", () => switchView("summary"));
+    el.backToQuizBtn.addEventListener("click", () => switchView("quiz"));
+    el.retryIncorrectBtn.addEventListener("click", retryIncorrectQuestions);
+
+    // Timer toggle
+    el.toggleTimerBtn.addEventListener("click", () => {
+      state.timerRunning = !state.timerRunning;
+      el.toggleTimerBtn.textContent = state.timerRunning ? "Pause" : "Resume";
+    });
+
+    // Keyboard shortcuts (A-D / 1-4 for options, ArrowRight / Enter for Next, ArrowLeft for Prev)
+    document.addEventListener("keydown", (e) => {
+      if (state.view !== "quiz") return;
+      const key = e.key.toUpperCase();
+
+      const letterMap = { A: 0, B: 1, C: 2, D: 3 };
+      const numMap = { "1": 0, "2": 1, "3": 2, "4": 3 };
+
+      if (key in letterMap) {
+        handleSelectOption(letterMap[key]);
+      } else if (e.key in numMap) {
+        handleSelectOption(numMap[e.key]);
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        goNext();
+      } else if (e.key === "ArrowLeft") {
+        goPrev();
+      }
+    });
+
+    // Interval timer
+    setInterval(() => {
+      if (state.timerRunning) {
+        state.secondsElapsed++;
+        el.timerDisplay.textContent = formatTime(state.secondsElapsed);
+      }
+    }, 1000);
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
